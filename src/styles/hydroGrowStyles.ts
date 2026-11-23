@@ -452,4 +452,27 @@ export const createStyles = (c: Colors) =>
       borderRadius: 10,
       fontSize: 13,
     },
+        // AUTH
+    authContent: { flexGrow: 1, justifyContent: "center", padding: 24 },
+    authLogo: { fontSize: 56, textAlign: "center" },
+    authTitle: { fontSize: 30, fontWeight: "bold", color: c.heading, textAlign: "center" },
+    authSubtitle: { fontSize: 15, color: c.textMuted, textAlign: "center", marginBottom: 24 },
+    authInput: {
+      backgroundColor: c.card, borderWidth: 1, borderColor: c.border,
+      borderRadius: 12, padding: 14, fontSize: 15, color: c.textPrimary, marginBottom: 12,
+    },
+    authError: {
+      backgroundColor: c.alertBg, color: c.alertText, padding: 10,
+      borderRadius: 10, fontSize: 13, marginBottom: 12,
+    },
+    authInfo: {
+      backgroundColor: c.activeBg, color: c.heading, padding: 10,
+      borderRadius: 10, fontSize: 13, marginBottom: 12,
+    },
+    authButton: { backgroundColor: "#16a34a", padding: 14, borderRadius: 12, alignItems: "center", marginTop: 4 },
+    authButtonDisabled: { opacity: 0.6 },
+    authButtonText: { color: "#ffffff", fontSize: 16, fontWeight: "bold" },
+    authSwitchRow: { flexDirection: "row", justifyContent: "center", marginTop: 18 },
+    authSwitchText: { color: c.textMuted, fontSize: 14 },
+    authLink: { color: "#16a34a", fontSize: 14, fontWeight: "bold" },
   });

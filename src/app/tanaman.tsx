@@ -1,50 +1,29 @@
-import { router } from "expo-router";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
+import PlantCard from "@/components/PlantCard";
 import { useTheme } from "@/context/ThemeContext";
-import { getConditionColor, initialPlants } from "@/data/plants";
+import { usePlants } from "@/hooks/usePlants";
 
 export default function TanamanScreen() {
   const { styles } = useTheme();
+  const { plants, loading, loadingMore, error, loadMore } = usePlants();
 
   return (
-    <ScrollView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.sectionTitle}>Daftar Tanaman</Text>
-
-        {initialPlants.map((plant) => (
-          <Pressable
-            key={plant.id}
-            style={styles.plantCard}
-            onPress={() =>
-              router.push({
-                pathname: "/detail",
-                params: {
-                  name: plant.name,
-                  quantity: String(plant.quantity),
-                  condition: plant.condition,
-                  emoji: plant.emoji,
-                },
-              })
-            }
-          >
-            <Text style={styles.plantEmoji}>{plant.emoji}</Text>
-
-            <View style={styles.plantInfo}>
-              <Text style={styles.plantName}>{plant.name}</Text>
-              <Text style={styles.plantQuantity}>{plant.quantity} tanaman</Text>
-              <Text
-                style={[
-                  styles.condition,
-                  { color: getConditionColor(plant.condition) },
-                ]}
-              >
-                ● {plant.condition}
-              </Text>
-            </View>
-          </Pressable>
-        ))}
-      </View>
-    </ScrollView>
+    <FlatList
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      data={plants}
+      keyExtractor={(p) => String(p.id)}
+      renderItem={({ item }) => <PlantCard plant={item} />}
+      onEndReached={loadMore}
+      onEndReachedThreshold={0.5}
+      ListHeaderComponent={<Text style={styles.sectionTitle}>Daftar Tanaman</Text>}
+      ListEmptyComponent={
+        loading ? <ActivityIndicator color="#16a34a" /> : (
+          <Text style={styles.emptyText}>{error ?? "Tidak ada tanaman."}</Text>
+        )
+      }
+      ListFooterComponent={<View>{loadingMore && <ActivityIndicator color="#16a34a" />}</View>}
+    />
   );
 }

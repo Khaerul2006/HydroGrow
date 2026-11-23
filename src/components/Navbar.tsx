@@ -2,6 +2,7 @@ import { Href, router, usePathname } from "expo-router";
 import { useRef, useState } from "react";
 import { Animated, Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useAuth } from "@/context/AuthContext";
 
 import { useTheme } from "@/context/ThemeContext";
 
@@ -16,6 +17,7 @@ const menuItems = [
 
 export default function Navbar() {
   const { styles } = useTheme();
+  const { user, signOut } = useAuth();
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
 
@@ -106,6 +108,12 @@ export default function Navbar() {
                 </Text>
               </Pressable>
             ))}
+            <Text style={[styles.menuText, { marginTop: 24, fontSize: 12 }]}>
+              {user?.email}
+            </Text>
+            <Pressable style={styles.menuItem} onPress={() => closeMenu(() => signOut())}>
+              <Text style={styles.menuText}>🚪  Keluar</Text>
+            </Pressable>
           </Animated.View>
 
           {/* Area gelap: tekan untuk menutup menu */}
