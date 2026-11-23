@@ -1,10 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-// ============================================================
-// INTERFACE
-// ============================================================
+// interface
 
-// Bentuk data MENTAH yang dikirim API Open-Meteo
 export interface OpenMeteoResponse {
   current: {
     time: string;
@@ -14,7 +11,6 @@ export interface OpenMeteoResponse {
   };
 }
 
-// Bentuk OBJECT yang dipakai aplikasi (hasil mapping dari response API)
 export interface WeatherData {
   temperature: number; // °C
   humidity: number; // %
@@ -22,11 +18,8 @@ export interface WeatherData {
   updatedAt: string; // waktu data dari API
 }
 
-// ============================================================
-// KONFIGURASI
-// ============================================================
+// konfigurasi
 
-// Ganti latitude & longitude sesuai lokasi greenhouse kamu
 const LATITUDE = -6.2;
 const LONGITUDE = 106.82;
 
@@ -39,14 +32,9 @@ const API_URL =
 const CACHE_KEY = "hydrogrow-weather";
 const TIMEOUT_MS = 8000;
 
-// ============================================================
 // CUSTOM ASYNC FUNCTION
-// ============================================================
 
-// Async function buatan sendiri: ambil data dari External API
-// lalu masukkan ke object ber-Interface (WeatherData).
 export const fetchWeather = async (): Promise<WeatherData> => {
-  // fetch() & response.json() adalah PRE-BUILT async function
   const response = await fetch(API_URL);
 
   if (!response.ok) {
@@ -66,9 +54,7 @@ export const fetchWeather = async (): Promise<WeatherData> => {
   return weather;
 };
 
-// ============================================================
 // PROMISE: resolve() & reject()
-// ============================================================
 
 // Promise manual: reject jika waktu habis
 const timeoutAfter = (ms: number): Promise<never> =>
@@ -115,9 +101,6 @@ export const getWeather = (): Promise<WeatherData> =>
       return data;
     });
 
-// ============================================================
-// SARAN PERAWATAN (berdasarkan object WeatherData)
-// ============================================================
 export const getCareAdvice = (weather: WeatherData): string => {
   if (weather.temperature >= 32) {
     return "Cuaca panas. Periksa air nutrisi lebih sering dan beri peneduh.";

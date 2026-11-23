@@ -61,7 +61,6 @@ export default function Navbar() {
           <View style={styles.hamburgerLine} />
           <View style={styles.hamburgerLine} />
           <View style={styles.hamburgerLine} />
-          <View style={styles.hamburgerLine} />
         </Pressable>
 
         <Text style={styles.navLogo}>🌱</Text>

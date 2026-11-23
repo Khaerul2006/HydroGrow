@@ -154,7 +154,7 @@ export default function HomeScreen() {
 
         {/* FILTER */}
         <View style={styles.filterRow}>
-          {["Semua", "Sehat", "Perlu Air"].map((item) => (
+          {["Semua", "Sehat", "Perlu Air", "User"].map((item) => (
             <Pressable
               key={item}
               style={[
