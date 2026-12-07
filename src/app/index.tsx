@@ -8,6 +8,7 @@ import { useTheme } from "@/context/ThemeContext";
 import { PlantStats } from "@/data/plants";
 import { usePlants } from "@/hooks/usePlants";
 import { fetchPlantStats, waterPlantById } from "@/services/plantService";
+import * as Haptics from "expo-haptics";
 
 // Abdallah Hayyun 355
 export default function HomeScreen() {
@@ -39,8 +40,9 @@ export default function HomeScreen() {
       await waterPlantById(id);
       updatePlant(id, { condition: "Sehat" });
       loadStats();
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     } catch {
-      // gagal: kondisi tidak diubah di layar
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
     }
   };
 
@@ -90,7 +92,10 @@ export default function HomeScreen() {
           <Pressable
             key={item}
             style={[styles.filterButton, filter === item && styles.filterButtonActive]}
-            onPress={() => setFilter(item)}
+            onPress={() => {
+              Haptics.selectionAsync();
+              setFilter(item);
+            }}
           >
             <Text style={[styles.filterText, filter === item && styles.filterTextActive]}>
               {item}

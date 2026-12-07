@@ -7,6 +7,7 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
+import * as Haptics from "expo-haptics";
 
 type Mode = "login" | "register";
 
@@ -28,6 +29,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
     if (!email.trim() || !password) {
       setError("Email dan password wajib diisi.");
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
       return;
     }
     if (!isLogin && password.length < 6) {
@@ -41,9 +43,13 @@ export default function AuthForm({ mode }: { mode: Mode }) {
       : await signUp(email, password);
     setSubmitting(false);
 
-    if (result.error) setError(result.error);
-    else if (result.needsConfirmation)
+    if (result.error){
+      setError(result.error);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    } else if (result.needsConfirmation) {
       setInfo("Pendaftaran berhasil. Cek email kamu untuk konfirmasi, lalu login.");
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    }
     // sukses + sesi terbentuk -> route guard otomatis pindah ke Beranda
   };
 

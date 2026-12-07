@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import {getDeviceCoords} from "@/services/locationService";
 
 import {
     getCachedWeather,
@@ -11,12 +12,17 @@ export function useWeather() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [fromCache, setFromCache] = useState(false);
+  const [usingDevice, setUsingDevice] = useState(false);
 
   const load = useCallback(() => {
     setLoading(true);
     setError(null);
 
-    getWeather()
+    getDeviceCoords()
+      .then(({ coords, fromDevice }) => {
+        setUsingDevice(fromDevice);
+        return getWeather(coords);
+      })
       .then((data) => {
         // API berhasil
         setWeather(data);
@@ -41,5 +47,5 @@ export function useWeather() {
     load();
   }, [load]);
 
-  return { weather, loading, error, fromCache, refresh: load };
+  return { weather, loading, error, fromCache, usingDevice, refresh: load };
 }

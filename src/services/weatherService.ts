@@ -18,14 +18,19 @@ export interface WeatherData {
   updatedAt: string; // waktu data dari API
 }
 
+export interface Coordinates {
+  latitude: number;
+  longitude: number;
+}
+
 // konfigurasi
 
-const LATITUDE = -6.2;
-const LONGITUDE = 106.82;
+// Cadangan jika izin lokasi ditolak (Jakarta)
+export const DEFAULT_COORDS: Coordinates = { latitude: -6.2, longitude: 106.82 };
 
-const API_URL =
-  `https://api.open-meteo.com/v1/forecast?latitude=${LATITUDE}` +
-  `&longitude=${LONGITUDE}` +
+const buildUrl = ({ latitude, longitude }: Coordinates) =>
+  `https://api.open-meteo.com/v1/forecast?latitude=${latitude}` +
+  `&longitude=${longitude}` +
   `&current=temperature_2m,relative_humidity_2m,wind_speed_10m` +
   `&timezone=auto`;
 
@@ -34,7 +39,8 @@ const TIMEOUT_MS = 8000;
 
 // CUSTOM ASYNC FUNCTION
 
-export const fetchWeather = async (): Promise<WeatherData> => {
+export const fetchWeather = async (coords: Coordinates = DEFAULT_COORDS): Promise<WeatherData> => {
+  const API_URL = buildUrl(coords);
   const response = await fetch(API_URL);
 
   if (!response.ok) {
@@ -93,8 +99,8 @@ export const getCachedWeather = (): Promise<WeatherData> =>
 
 // Gabungan: ambil dari API (maks 8 detik) -> validasi -> simpan cache
 // Pakai rantai .then() sehingga mudah dibaca alurnya.
-export const getWeather = (): Promise<WeatherData> =>
-  Promise.race([fetchWeather(), timeoutAfter(TIMEOUT_MS)])
+export const getWeather = (coords: Coordinates = DEFAULT_COORDS): Promise<WeatherData> =>
+  Promise.race([fetchWeather(coords), timeoutAfter(TIMEOUT_MS)])
     .then(validateWeather)
     .then((data) => {
       saveWeatherCache(data);

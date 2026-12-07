@@ -6,7 +6,7 @@ import { getCareAdvice } from "@/services/weatherService";
 
 export default function WeatherCard() {
   const { styles } = useTheme();
-  const { weather, loading, error, fromCache, refresh } = useWeather();
+  const { weather, loading, error, fromCache, usingDevice, refresh } = useWeather();
 
   return (
     <View style={styles.weatherCard}>
@@ -48,6 +48,7 @@ export default function WeatherCard() {
           <Text style={styles.adviceText}>💡 {getCareAdvice(weather)}</Text>
 
           <Text style={styles.weatherMeta}>
+            {usingDevice ? "Lokasi dari perangkat · " : ""}
             {fromCache ? "Data tersimpan (offline) · " : ""}
             Diperbarui: {weather.updatedAt.replace("T", " ")}
           </Text>
