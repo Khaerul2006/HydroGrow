@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { ActivityIndicator, View } from "react-native";
-
+import { useNotificationRouting } from "@/hooks/useNotificationRouting";
 import Navbar from "@/components/Navbar";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { ThemeProvider, useTheme } from "@/context/ThemeContext";
@@ -8,6 +8,7 @@ import { ThemeProvider, useTheme } from "@/context/ThemeContext";
 function RootNavigator() {
   const { session, loading } = useAuth();
   const { isDark } = useTheme();
+  useNotificationRouting(!loading && !!session);
 
   if (loading) {
     return (
@@ -29,6 +30,8 @@ function RootNavigator() {
         <Stack.Screen name="tanaman" options={{ header: () => <Navbar /> }} />
         <Stack.Screen name="pengaturan" options={{ header: () => <Navbar /> }} />
         <Stack.Screen name="tentang" options={{ header: () => <Navbar /> }} />
+        <Stack.Screen name="notifikasi" options={{ header: () => <Navbar /> }} />
+        
         <Stack.Screen
           name="detail"
           options={{

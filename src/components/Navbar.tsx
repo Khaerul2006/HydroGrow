@@ -13,6 +13,7 @@ const menuItems = [
   { label: "🌱  Tanaman", path: "/tanaman" },
   { label: "⚙️  Pengaturan", path: "/pengaturan" },
   { label: "ℹ️  Tentang", path: "/tentang" },
+  { label: "🔔  Notifikasi", path: "/notifikasi" },
 ];
 
 export default function Navbar() {

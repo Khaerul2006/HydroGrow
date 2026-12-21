@@ -1,6 +1,6 @@
-// Khaerul Rafi 352
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, Text, View, Button, StyleSheet, TouchableOpacity } from "react-native";
+import { CameraView, CameraType, useCameraPermissions } from "expo-camera";
 
 import PlantCard from "@/components/PlantCard";
 import WeatherCard from "@/components/WeatherCard";
@@ -18,9 +18,9 @@ export default function HomeScreen() {
   const [humidity, setHumidity] = useState(82);
   const [filter, setFilter] = useState("Semua");
   const [stats, setStats] = useState<PlantStats | null>(null);
-
+  const [facing, setFacing] = useState<CameraType>('back');
+  const [permission, requestPermission] = useCameraPermissions();
   const { plants, loading, loadingMore, error, loadMore, updatePlant } = usePlants(filter);
-
   const loadStats = () => fetchPlantStats().then(setStats).catch(() => {});
 
   useEffect(() => {
