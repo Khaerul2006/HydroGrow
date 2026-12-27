@@ -52,3 +52,5 @@ export default function NotifikasiScreen() {
     </ScrollView>
   );
 }
+
+//abdallah hayyun 355

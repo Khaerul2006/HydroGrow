@@ -9,19 +9,21 @@ import { PlantStats } from "@/data/plants";
 import { usePlants } from "@/hooks/usePlants";
 import { fetchPlantStats, waterPlantById } from "@/services/plantService";
 import * as Haptics from "expo-haptics";
+import { useAuth } from "@/context/AuthContext";
+import { fetchStatsWithCache } from "@/services/plantCache";
 
 // Abdallah Hayyun 355
 export default function HomeScreen() {
   const { styles } = useTheme();
-
+  const userId = useAuth().user?.id ?? "";
   const [temperature, setTemperature] = useState(27);
   const [humidity, setHumidity] = useState(82);
   const [filter, setFilter] = useState("Semua");
   const [stats, setStats] = useState<PlantStats | null>(null);
   const [facing, setFacing] = useState<CameraType>('back');
   const [permission, requestPermission] = useCameraPermissions();
-  const { plants, loading, loadingMore, error, loadMore, updatePlant } = usePlants(filter);
-  const loadStats = () => fetchPlantStats().then(setStats).catch(() => {});
+  const { plants, loading, loadingMore, error, cachedAt, loadMore, refresh, updatePlant } = usePlants(filter);
+const loadStats = () => fetchStatsWithCache(userId).then(setStats).catch(() => {});
 
   useEffect(() => {
     loadStats();
@@ -87,6 +89,11 @@ export default function HomeScreen() {
       <WeatherCard />
 
       <Text style={styles.sectionTitle}>Tanaman Hidroponik</Text>
+      {cachedAt && (
+      <Text style={styles.emptyText}>
+        Mode offline: data tersimpan {new Date(cachedAt).toLocaleString("id-ID")}
+      </Text>
+      )}
       <View style={styles.filterRow}>
         {["Semua", "Sehat", "Perlu Air", "User"].map((item) => (
           <Pressable
@@ -114,6 +121,11 @@ export default function HomeScreen() {
       keyExtractor={(p) => String(p.id)}
       renderItem={({ item }) => <PlantCard plant={item} onWater={waterPlant} />}
       onEndReached={loadMore}
+      refreshing={loading && plants.length > 0}
+      onRefresh={() => {
+        refresh();
+        loadStats();
+      }}
       onEndReachedThreshold={0.5}
       ListHeaderComponent={header}
       ListEmptyComponent={
