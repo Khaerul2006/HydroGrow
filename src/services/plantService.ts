@@ -37,6 +37,10 @@ export const fetchPlantStats = async (): Promise<PlantStats> => {
 };
 
 export const waterPlantById = async (id: number): Promise<void> => {
-  const { error } = await withTimeout(supabase.from("plants").update({ condition: "Sehat" }).eq("id", id));
+  const { data, error } = await withTimeout(
+    supabase.from("plants").update({ condition: "Sehat" }).eq("id", id).select("id"),
+  );
   if (error) throw new Error(error.message);
+  // RLS menolak tanpa error: 0 baris berubah
+  if (!data?.length) throw new Error("Hanya admin yang boleh menyiram");
 };

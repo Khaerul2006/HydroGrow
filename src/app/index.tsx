@@ -15,7 +15,8 @@ import { fetchStatsWithCache } from "@/services/plantCache";
 // Abdallah Hayyun 355
 export default function HomeScreen() {
   const { styles } = useTheme();
-  const userId = useAuth().user?.id ?? "";
+  const {isAdmin, user} = useAuth();
+  const userId = user?.id ?? "";
   const [temperature, setTemperature] = useState(27);
   const [humidity, setHumidity] = useState(82);
   const [filter, setFilter] = useState("Semua");
@@ -55,6 +56,7 @@ const loadStats = () => fetchStatsWithCache(userId).then(setStats).catch(() => {
     <View>
       <View style={styles.welcomeCard}>
         <Text style={styles.welcomeTitle}>Selamat Datang 👋</Text>
+        <Text style={styles.welcomeText}>Masuk sebagai: {isAdmin ? "Admin" : "User"}</Text>
         <Text style={styles.welcomeText}>
           Pantau kondisi tanaman hidroponik kamu dengan mudah.
         </Text>
@@ -95,7 +97,7 @@ const loadStats = () => fetchStatsWithCache(userId).then(setStats).catch(() => {
       </Text>
       )}
       <View style={styles.filterRow}>
-        {["Semua", "Sehat", "Perlu Air", "User"].map((item) => (
+        {["Semua", "Sehat", "Perlu Air"].map((item) => (
           <Pressable
             key={item}
             style={[styles.filterButton, filter === item && styles.filterButtonActive]}
@@ -119,7 +121,7 @@ const loadStats = () => fetchStatsWithCache(userId).then(setStats).catch(() => {
       contentContainerStyle={styles.content}
       data={plants}
       keyExtractor={(p) => String(p.id)}
-      renderItem={({ item }) => <PlantCard plant={item} onWater={waterPlant} />}
+      renderItem={({ item }) => <PlantCard plant={item} onWater={isAdmin ? waterPlant : undefined} />}
       onEndReached={loadMore}
       refreshing={loading && plants.length > 0}
       onRefresh={() => {

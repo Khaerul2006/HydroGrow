@@ -15,6 +15,7 @@ function PlantCard({ plant, onWater }: { plant: Plant; onWater?: (id: number) =>
         router.push({
           pathname: "/detail",
           params: {
+            id: String(plant.id),
             name: plant.name,
             quantity: String(plant.quantity),
             condition: plant.condition,
