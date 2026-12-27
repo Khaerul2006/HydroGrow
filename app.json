@@ -46,12 +46,13 @@
         "recordAudioAndroid": false
       }
     ],
-    [
+        [
       "expo-location",
       {
         "locationWhenInUsePermission": "HydroGrow memakai lokasi untuk menampilkan cuaca sekitar."
       }
-    ]
+    ],
+    "./plugins/withMavenMirror"
   ],
     "experiments": {
       "typedRoutes": true,
